@@ -1,0 +1,91 @@
+{
+  "info": {
+    "name": "Spotter Fuel Route API",
+    "description": "USA route planning + cost-optimal fuel stop API, built for the Spotter Backend Django Engineer coding assessment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/health/"
+      }
+    },
+    {
+      "name": "Plan route - long trip (multiple fuel stops)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/api/route/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Chicago, IL\",\n  \"finish\": \"Dallas, TX\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Plan route - short trip (no stops needed)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/api/route/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Chicago, IL\",\n  \"finish\": \"Milwaukee, WI\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Plan route - cross-country",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/api/route/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"New York, NY\",\n  \"finish\": \"Los Angeles, CA\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Plan route - full street addresses",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/api/route/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"233 S Wacker Dr, Chicago, IL\",\n  \"finish\": \"1 Infinite Loop, Cupertino, CA\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Error - missing field",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/api/route/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Chicago, IL\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Error - unresolvable location",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/api/route/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Xyzzynotarealplace\",\n  \"finish\": \"Dallas, TX\"\n}"
+        }
+      }
+    }
+  ]
+}
